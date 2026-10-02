@@ -103,6 +103,15 @@ npm run dev    # development with hot reload
 npm run build  # production build
 ```
 
+## Verify your work
+
+Before saying a task is done, run these and report the actual result:
+
+1. `vendor/bin/pint --dirty` — format changed PHP files.
+2. `composer test` — full suite must be green. Migration `2025_10_11_111740` uses MariaDB-only `REGEXP_REPLACE`; see Testing for the known failures that it causes.
+3. `npm run build` after any frontend or Filament theme change.
+4. Never run `migrate:fresh` or clear the dev database; it holds real data.
+
 ## Technology Stack
 
 - **Backend**: Laravel 12.x with PHP 8.2+
