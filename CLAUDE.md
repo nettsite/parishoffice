@@ -103,6 +103,14 @@ npm run dev    # development with hot reload
 npm run build  # production build
 ```
 
+## Things Claude gets wrong
+
+- **Morph map is deliberately non-enforcing** (`Relation::morphMap()`, not `enforceMorphMap()`). This overrides the global guideline: a live DB has full class names stored. Switching needs a data migration.
+- **`Group` isn't a plain model.** `description`, `group_type_id`, `is_active` proxy to `group_details`; `groupType()` is a `hasOneThrough`, so the Filament select must use `->options()`, never `->relationship()`. Add members with `enrolMember()`, which writes both `messenger_group_users` and `group_member`, never raw pivot syncs.
+- **`Gate::before` grants the Developer role everything.** A `can()` passing for that role proves nothing; test permissions with another role.
+- **Messenger participants are `Member`s, not admin `User`s.** Only households authenticate through the API, not individual members.
+- **SQLite tests vs MariaDB:** migration `2025_10_11_111740` uses `REGEXP_REPLACE`, so tests that trigger it fail on SQLite by design.
+
 ## Verify your work
 
 Before saying a task is done, run these and report the actual result:
